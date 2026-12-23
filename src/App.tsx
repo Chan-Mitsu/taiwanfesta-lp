@@ -348,15 +348,38 @@ export default function App() {
                         >
                           <th
                             scope="row"
-                            className="w-24 py-3.5 pr-3 pl-5 align-top font-bold text-[#2B1C18] whitespace-nowrap sm:w-28"
+                            className="w-28 py-3.5 pr-3 pl-5 align-top font-bold text-[#2B1C18] whitespace-nowrap sm:w-32"
                           >
                             {row.label}
                           </th>
                           <td className="py-3.5 pr-5 text-[#2B1C18] tabular-nums">
                             <span className="block font-medium leading-relaxed">{row.value}</span>
                             {row.note && (
-                              <span className="mt-0.5 block text-xs text-[#5C453E]">
+                              <span className="mt-0.5 block text-xs leading-relaxed text-[#5C453E]">
                                 {row.note}
+                              </span>
+                            )}
+                            {row.phone && (
+                              <span className="mt-0.5 flex flex-wrap items-center gap-x-1 text-xs leading-relaxed text-[#5C453E] sm:text-sm">
+                                <span>{OVERVIEW_SECTION.contactLabels.phone}</span>
+                                <a
+                                  href={row.phone.href}
+                                  className="inline-flex min-h-[44px] items-center font-medium text-[#2F5D8A] underline underline-offset-2 hover:text-[#1E4266]"
+                                >
+                                  {row.phone.display}
+                                </a>
+                                {row.phone.hours && <span>（{row.phone.hours}）</span>}
+                              </span>
+                            )}
+                            {row.email && (
+                              <span className="flex flex-wrap items-center gap-x-1 text-xs leading-relaxed text-[#5C453E] sm:text-sm">
+                                <span>{OVERVIEW_SECTION.contactLabels.email}</span>
+                                <a
+                                  href={row.email.href}
+                                  className="inline-flex min-h-[44px] items-center break-all font-medium text-[#2F5D8A] underline underline-offset-2 hover:text-[#1E4266]"
+                                >
+                                  {row.email.display}
+                                </a>
                               </span>
                             )}
                           </td>

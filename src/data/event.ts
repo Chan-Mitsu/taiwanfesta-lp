@@ -30,6 +30,15 @@ export interface OverviewRow {
   label: string;
   value: string;
   note?: string;
+  phone?: {
+    display: string;
+    href: string;
+    hours?: string;
+  };
+  email?: {
+    display: string;
+    href: string;
+  };
 }
 
 export interface FaqItem {
@@ -63,26 +72,30 @@ export const EVENT_META = {
   weekdayHero: 'SUN',
   dateFull: '2027年5月23日（日）',
   venue: '鶴見公会堂',
+  venueFull: '横浜市鶴見公会堂 6階・7階',
   heroLead: '出店・出演者、大募集！',
   heroCta: '応募する（1〜2分）',
   stickyCta: '応募する（1〜2分）',
   formUrl: 'https://ws.formzu.net/dist/S274270592',
 } as const;
 
-/** 未確定情報（確定次第、TODO: を外して実データへ差し替えてください） */
-export const EVENT_TBD = {
-  // TODO: 開催時刻（開場・開始・終了）を確定させる
-  openTime: 'TODO: 開催時刻未定',
+/** 開催概要の確定済み・未確定情報（未確定は TODO: を残し、表示値は PENDING_TEXT） */
+export const EVENT_DETAILS = {
+  openTime: '10時〜17時30分',
+  venueAddress: '横浜市鶴見区豊岡町2-1 フーガ1 6階・7階',
+  access: 'JR京浜東北線「鶴見駅」西口徒歩1分／京浜急行線「京急鶴見駅」徒歩5分',
+  participationFee: '3,000円',
+  applicationDeadline: '2027年2月10日（水）',
+  contactOrganization: '社団法人櫻花日台文化交流会',
+  contactPhoneDisplay: '050-5236-1704',
+  contactPhoneHref: 'tel:05052361704',
+  contactPhoneHours: '10時〜20時',
+  contactEmailDisplay: 'tenka21@gmail.com',
+  contactEmailHref: 'mailto:tenka21@gmail.com',
   // TODO: 入場料を確定させる
   admissionFee: 'TODO: 入場料未定',
-  // TODO: 応募締切日（定員達し次第の補足有無）を確定させる
-  applicationDeadline: 'TODO: 応募締切日未定',
   // TODO: 主催・共催・後援の正式名称を確定させる
   organizers: 'TODO: 主催・後援未定',
-  // TODO: 鶴見公会堂の住所・最寄り駅を確定させる
-  venueAddress: 'TODO: 会場住所未定',
-  // TODO: 出店料・出演参加費を確定させる
-  participationFee: 'TODO: 参加費未定',
   // TODO: 当日の搬入時間を確定させる
   loadInTime: 'TODO: 搬入時間未定',
   // TODO: 舞台出演の持ち時間を確定させる
@@ -194,38 +207,61 @@ export const FORM_SECTION = {
 
 export const OVERVIEW_SECTION = {
   title: '開催概要',
+  contactLabels: {
+    phone: '電話：',
+    email: 'メール：',
+  },
   rows: [
     {
       id: 'date',
       label: '日時',
-      value: EVENT_META.dateFull,
-      note: resolveField(EVENT_TBD.openTime) ?? undefined,
+      value: `${EVENT_META.dateFull} ${EVENT_DETAILS.openTime}`,
     },
     {
       id: 'venue',
       label: '会場',
-      value: EVENT_META.venue,
-      note: resolveField(EVENT_TBD.venueAddress) ?? undefined,
+      value: EVENT_META.venueFull,
+      note: resolveField(EVENT_DETAILS.venueAddress) ?? undefined,
+    },
+    {
+      id: 'access',
+      label: 'アクセス',
+      value: resolveField(EVENT_DETAILS.access) ?? '',
+    },
+    {
+      id: 'participationFee',
+      label: '出店・出演料',
+      value: resolveField(EVENT_DETAILS.participationFee) ?? '',
+    },
+    {
+      id: 'deadline',
+      label: 'お申込締切',
+      value: resolveField(EVENT_DETAILS.applicationDeadline) ?? '',
+      note: '定員になり次第締め切ります',
     },
     {
       id: 'fee',
       label: '入場料',
-      value: resolveField(EVENT_TBD.admissionFee) ?? '',
-    },
-    {
-      id: 'deadline',
-      label: '応募締切',
-      value: `定員になり次第締め切り（${resolveField(EVENT_TBD.applicationDeadline) ?? ''}）`,
-    },
-    {
-      id: 'participationFee',
-      label: '参加費',
-      value: resolveField(EVENT_TBD.participationFee) ?? '',
+      value: resolveField(EVENT_DETAILS.admissionFee) ?? '',
     },
     {
       id: 'organizer',
       label: '主催',
-      value: resolveField(EVENT_TBD.organizers) ?? '',
+      value: resolveField(EVENT_DETAILS.organizers) ?? '',
+    },
+    {
+      id: 'contact',
+      label: 'お問合せ',
+      value: resolveField(EVENT_DETAILS.contactOrganization) ?? '',
+      phone: {
+        display: EVENT_DETAILS.contactPhoneDisplay,
+        href: EVENT_DETAILS.contactPhoneHref,
+        hours: EVENT_DETAILS.contactPhoneHours,
+      },
+      email: {
+        display: EVENT_DETAILS.contactEmailDisplay,
+        href: EVENT_DETAILS.contactEmailHref,
+      },
     },
   ].filter((row) => hasContent(row.value)) satisfies OverviewRow[],
 } as const;
@@ -236,29 +272,29 @@ export const FAQ_SECTION = {
     {
       id: 'faq-fee',
       question: '出店料はかかるか？',
-      answer: resolveField(EVENT_TBD.participationFee) ?? '',
+      answer: resolveField(EVENT_DETAILS.participationFee) ?? '',
     },
     {
       id: 'faq-loadin',
       question: '当日の搬入時間は？',
-      answer: resolveField(EVENT_TBD.loadInTime) ?? '',
+      answer: resolveField(EVENT_DETAILS.loadInTime) ?? '',
     },
     {
       id: 'faq-stage',
       question: '舞台の持ち時間は？',
-      answer: resolveField(EVENT_TBD.stageDuration) ?? '',
+      answer: resolveField(EVENT_DETAILS.stageDuration) ?? '',
     },
     {
       id: 'faq-kids',
       question: '子ども連れの来場は？',
-      answer: resolveField(EVENT_TBD.childrenNotice) ?? '',
+      answer: resolveField(EVENT_DETAILS.childrenNotice) ?? '',
     },
   ].filter((item) => hasContent(item.question) && hasContent(item.answer)) satisfies FaqItem[],
 } as const;
 
 export const FOOTER_SECTION = {
   creditLabel: '主催・共催・後援',
-  creditValue: resolveField(EVENT_TBD.organizers) ?? '',
+  creditValue: resolveField(EVENT_DETAILS.organizers) ?? '',
   copyright: '© 第8回 春の花まつり 日台交流フェスタ',
 } as const;
 
