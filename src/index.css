@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@theme {
+  --color-washi: #FFFBF7;
+  --color-washi-warm: #FDF3E7;
+  --color-washi-soft: #F9EAD6;
+  --color-ink: #2B1C18;
+  --color-ink-muted: #5C453E;
+  --color-taiwan-red: #E0402F;
+  --color-taiwan-red-deep: #A62217;
+  --color-taiwan-red-dark: #751811;
+  --color-lantern-gold: #F2B33D;
+  --color-lantern-gold-deep: #C98617;
+  --color-festival-blue: #2F5D8A;
+  --color-festival-blue-deep: #1E4266;
+  --color-sakura-pink: #F5B4BA;
+  --color-sakura-light: #FCE2E4;
+
+  --font-sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --font-serif: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FFFBF7;
+    color: #2B1C18;
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #FFFBF7;
+    color: #2B1C18;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  *:focus-visible {
+    outline: 3px solid #F2B33D;
+    outline-offset: 2px;
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Notched-corner ornamental card frame inspired by traditional festival plaques */
+.festival-frame {
+  position: relative;
+  border-radius: 6px;
+}
+
+.festival-frame-inner {
+  position: relative;
+  border-radius: 4px;
+}
+
+/* Ribbon banner tail effect */
+.festival-ribbon {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%, 12px 50%);
+}
+
+/* Subtle washi paper texture using pure CSS gradients */
+.washi-surface {
+  background-color: #FFFBF7;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 15% 20%, rgba(242, 179, 61, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 50% at 88% 35%, rgba(245, 180, 186, 0.14) 0%, transparent 60%),
+    radial-gradient(ellipse 75% 45% at 20% 78%, rgba(245, 180, 186, 0.11) 0%, transparent 60%),
+    radial-gradient(ellipse 65% 45% at 82% 85%, rgba(242, 179, 61, 0.07) 0%, transparent 60%);
+}
+
+/* Night lantern hero gradient backdrop */
+.hero-night-bg {
+  background:
+    radial-gradient(ellipse 46% 38% at 12% 18%, rgba(242, 179, 61, 0.28) 0%, rgba(224, 64, 47, 0.16) 42%, transparent 72%),
+    radial-gradient(ellipse 46% 40% at 88% 16%, rgba(242, 179, 61, 0.30) 0%, rgba(224, 64, 47, 0.18) 42%, transparent 72%),
+    radial-gradient(ellipse 60% 35% at 50% 88%, rgba(224, 64, 47, 0.30) 0%, transparent 70%),
+    linear-gradient(180deg, #1E0D0D 0%, #3A1514 48%, #5D1C17 78%, #341110 100%);
+}
+
+/* Gentle falling sakura petal animation (single type, compositor-only) */
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(28px, 50vh, 0) rotate(160deg);
+    opacity: 0.65;
+  }
+  88% {
+    opacity: 0.52;
+  }
+  100% {
+    transform: translate3d(-18px, 108vh, 0) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+.sakura-petal-item {
+  position: fixed;
+  top: -24px;
+  pointer-events: none;
+  z-index: 25;
+  will-change: transform, opacity;
+  animation-name: petal-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes gentle-sway {
+  0%, 100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+.lantern-sway {
+  transform-origin: top center;
+  animation: gentle-sway 5.5s ease-in-out infinite;
+}
+
+@keyframes steam-rise {
+  0% {
+    transform: translate3d(0, 6px, 0) scaleY(0.95);
+    opacity: 0.16;
+  }
+  50% {
+    transform: translate3d(4px, -6px, 0) scaleY(1.05);
+    opacity: 0.30;
+  }
+  100% {
+    transform: translate3d(-2px, -16px, 0) scaleY(1.1);
+    opacity: 0.08;
+  }
+}
+
+.steam-curl {
+  animation: steam-rise 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .sakura-petal-item,
+  .lantern-sway,
+  .steam-curl {
+    animation: none !important;
+  }
+  .sakura-petal-item {
+    display: none;
+  }
+}
