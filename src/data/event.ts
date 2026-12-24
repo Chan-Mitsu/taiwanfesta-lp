@@ -193,6 +193,16 @@ export const AUDIENCE_SECTION = {
   ] as readonly string[],
 } as const;
 
+export const INSTAGRAM_SECTION = {
+  ariaLabel: '公式Instagram',
+  heading: '前回開催の模様はInstagramでチェック',
+  description: '公式アカウント @j_tfesta で、会場やこれまでの様子をご覧いただけます。',
+  handle: '@j_tfesta',
+  url: 'https://www.instagram.com/j_tfesta?utm_source=ig_web_button_share_sheet&avpt=ZDNlZDc0MzIxNw==',
+  buttonLabel: 'Instagramを見る',
+  footerLinkLabel: '公式Instagram（@j_tfesta）',
+} as const;
+
 export const FORM_SECTION = {
   sectionId: 'apply',
   heading: '入力は1〜2分です。定員に達し次第締め切ります',

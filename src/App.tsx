@@ -1,4 +1,4 @@
-import { Check, ChevronRight, Flower2, Landmark, Plane } from 'lucide-react';
+import { Camera, Check, ChevronRight, ExternalLink, Flower2, Landmark, Plane } from 'lucide-react';
 import { useCallback, useState } from 'react';
 import {
   CloudMotif,
@@ -23,6 +23,7 @@ import {
   GENRES_SECTION,
   GREETING_SECTION,
   hasContent,
+  INSTAGRAM_SECTION,
   OVERVIEW_SECTION,
   RECRUITMENT_SECTION,
 } from './data/event';
@@ -326,6 +327,44 @@ export default function App() {
           <SpringHillHorizon />
         </section>
 
+        {/* 公式Instagram案内 */}
+        {hasContent(INSTAGRAM_SECTION.url) && (
+          <section
+            aria-label={INSTAGRAM_SECTION.ariaLabel}
+            className="relative px-4 pt-8 pb-2 sm:px-6 sm:pt-10"
+          >
+            <div className="relative mx-auto flex max-w-4xl flex-col items-center gap-5 overflow-hidden rounded-xl border border-[#E3B469] bg-[#FFF8EE] px-5 py-6 text-center shadow-[0_6px_20px_rgba(120,48,22,0.06)] sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-7 sm:text-left">
+              <CornerSakuraAccent
+                color="#F5B4BA"
+                className="pointer-events-none absolute -top-1 -left-1 h-11 w-11 opacity-75 sm:h-14 sm:w-14"
+              />
+              <div className="relative z-10 flex flex-col items-center gap-3 sm:flex-row sm:items-center sm:gap-4">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#E0402F] via-[#D94D2B] to-[#F2B33D] text-white shadow-[0_6px_16px_rgba(224,64,47,0.26)]">
+                  <Camera className="h-7 w-7" strokeWidth={2} aria-hidden="true" />
+                </div>
+                <div>
+                  <h2 className="text-balance font-serif text-lg font-bold leading-snug text-[#2B1C18] sm:text-xl">
+                    {INSTAGRAM_SECTION.heading}
+                  </h2>
+                  <p className="mt-1 text-xs leading-relaxed text-[#5C453E] sm:text-sm">
+                    {INSTAGRAM_SECTION.description}
+                  </p>
+                </div>
+              </div>
+
+              <a
+                href={INSTAGRAM_SECTION.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="relative z-10 inline-flex min-h-[48px] w-full shrink-0 items-center justify-center gap-2 rounded-full bg-[#2F5D8A] px-7 py-2.5 text-sm font-bold text-white shadow-[0_6px_16px_rgba(47,93,138,0.24)] transition-colors duration-150 hover:bg-[#23496E] active:scale-[0.98] whitespace-nowrap sm:w-auto sm:text-base"
+              >
+                <span className="whitespace-nowrap">{INSTAGRAM_SECTION.buttonLabel}</span>
+                <ExternalLink className="h-4 w-4 shrink-0" strokeWidth={2.25} aria-hidden="true" />
+              </a>
+            </div>
+          </section>
+        )}
+
         {/* 7. 応募フォーム（Formzu遅延埋め込み + 別画面リンク） */}
         <FormzuEmbed forceLoad={eagerLoadForm} />
 
@@ -434,6 +473,19 @@ export default function App() {
         />
 
         <div className="relative z-10 mx-auto max-w-2xl space-y-2">
+          {hasContent(INSTAGRAM_SECTION.url) && (
+            <div>
+              <a
+                href={INSTAGRAM_SECTION.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 text-xs font-bold text-[#FFE9D6] underline underline-offset-4 transition-colors hover:text-white sm:text-sm"
+              >
+                <Camera className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{INSTAGRAM_SECTION.footerLinkLabel}</span>
+              </a>
+            </div>
+          )}
           {hasContent(FOOTER_SECTION.creditValue) && (
             <p className="text-xs font-medium leading-relaxed text-[#FFE9D6] sm:text-sm">
               {FOOTER_SECTION.creditLabel}：{FOOTER_SECTION.creditValue}
